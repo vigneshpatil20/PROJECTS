@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
+
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="login.css">
 
 <title>Login Page</title>
-```
+
 
 </head>
 
 <body>
 
-```
+
 <div class="container" id="container">
 
     <!-- SIGN UP -->
@@ -27,31 +27,15 @@
         <form>
             <h1>Create Account</h1>
 
-            <div class="social-icons">
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-google"></i>
-                </a>
+            
 
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
+            <span>Demo account: use a test password</span>
 
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-github"></i>
-                </a>
+            <input type="text" name="name" placeholder="Name" required autocomplete="name">
+            <input type="email" name="email" placeholder="Email" required autocomplete="email">
+            <input type="password" name="password" placeholder="Password" required minlength="8" autocomplete="new-password">
 
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
-            </div>
-
-            <span>or use your email for registration</span>
-
-            <input type="text" placeholder="Name">
-            <input type="email" placeholder="Email">
-            <input type="password" placeholder="Password">
-
-            <button type="submit">SIGN UP</button>
+            <p class="auth-message" role="status" style="font-size:12px;margin:8px 0"></p><button type="submit">SIGN UP</button>
         </form>
     </div>
 
@@ -61,32 +45,16 @@
         <form>
             <h1>SIGN IN</h1>
 
-            <div class="social-icons">
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-google"></i>
-                </a>
+            
 
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
+            <span>Sign in with your demo account</span>
 
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-github"></i>
-                </a>
+            <input type="email" name="email" placeholder="Email" required autocomplete="email">
+            <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
 
-                <a href="#" class="icons">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
-            </div>
+            <a href="index.html">Back to VibeTune</a>
 
-            <span>or use your email password</span>
-
-            <input type="email" placeholder="Email">
-            <input type="password" placeholder="Password">
-
-            <a href="#">Forgot password?</a>
-
-            <button type="submit">SIGN IN</button>
+            <p class="auth-message" role="status" style="font-size:12px;margin:8px 0"></p><button type="submit">SIGN IN</button>
         </form>
     </div>
 
