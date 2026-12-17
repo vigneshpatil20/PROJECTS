@@ -2,7 +2,7 @@
 // VibeTune - Frontend JavaScript
 // ==========================================
 
-const API_URL = "http://localhost:5000";
+
 
 // ==========================================
 // GET HTML ELEMENTS
@@ -550,65 +550,21 @@ function displayAnalysis(analysis) {
 
 
 // ==========================================
-// GET SONGS FROM BACKEND
+// GET SONGS FROM LOCAL CATALOGUE
 // ==========================================
 
 async function getSongs(analysis, count) {
-
-    // Use mood as the main Last.fm tag
-    const mood = analysis.moodTag;
-
-    const url =
-        `${API_URL}/api/songs` +
-        `?mood=${encodeURIComponent(mood)}` +
-        `&limit=${count}`;
-
-    console.log("Requesting:", url);
-
-
-    const response = await fetch(url);
-
-
-    if (!response.ok) {
-
-        throw new Error(
-            `Backend returned ${response.status}`
-        );
-
-    }
-
-
-    const data = await response.json();
-
-    console.log("Backend response:", data);
-
-
-    // Check Last.fm response
-    if (
-        !data ||
-        !data.tracks ||
-        !data.tracks.track
-    ) {
-
-        return [];
-
-    }
-
-
-    let tracks = data.tracks.track;
-
-
-    // Last.fm may return one object instead of array
-    if (!Array.isArray(tracks)) {
-
-        tracks = [tracks];
-
-    }
-
-
-    // Make sure we don't display more than requested
-    return tracks.slice(0, count);
-
+    return SONGS.map(song => ({
+        song,
+        score: (song.tags.includes(analysis.moodTag) ? 10 : 0)
+            + (song.energy === analysis.energy ? 3 : 0)
+            + (song.contexts.includes(analysis.context) ? 2 : 0)
+            + (analysis.social === "Yes" && song.energy === "High" ? 1 : 0)
+    })).sort((a,b) => b.score-a.score).slice(0,count).map(({song}) => ({
+        ...song, artist: {name: song.artist},
+        url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(song.name+" "+song.artist),
+        spotify: "https://open.spotify.com/search/" + encodeURIComponent(song.name+" "+song.artist)
+    }));
 }
 
 
@@ -678,7 +634,7 @@ function displaySongs(songs, analysis) {
         if (!imageURL) {
 
             imageURL =
-                "https://via.placeholder.com/80?text=Music";
+                "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27%3E%3Crect width=%2780%27 height=%2780%27 rx=%2712%27 fill=%27%23512da8%27/%3E%3Ctext x=%2740%27 y=%2755%27 text-anchor=%27middle%27 font-size=%2740%27 fill=%27white%27%3E%26%239834%3B%3C/text%3E%3C/svg%3E";
 
         }
 
@@ -750,8 +706,9 @@ function displaySongs(songs, analysis) {
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    ▶ Play
+                    ▶ YouTube
                 </a>
+                <a class="play-btn" href="${song.spotify}" target="_blank" rel="noopener noreferrer">Spotify</a>
 
             </div>
 
@@ -1101,3 +1058,17 @@ function escapeHTML(value) {
         .replace(/'/g, "&#039;");
 
 }
+ 
+// Demo session (not server authentication)
+try {
+    const user = JSON.parse(localStorage.getItem("vibeTuneCurrentUser"));
+    const button = document.querySelector('button[onclick*="login.html"]');
+    if (user && button) {
+        button.textContent = user.name + " | Logout";
+        button.onclick = () => {
+            localStorage.removeItem("vibeTuneCurrentUser");
+            localStorage.removeItem("vibeTuneLoggedIn");
+            location.reload();
+        };
+    }
+} catch (error) { console.error("Session unavailable", error); }
